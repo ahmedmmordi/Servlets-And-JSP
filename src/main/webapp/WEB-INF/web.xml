@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+        <context-param>
+            <param-name>authToken</param-name>
+            <param-value>Context1$45#^8jf7ge4h</param-value>
+        </context-param>
+
+        <servlet>
+            <servlet-name>ContextServlet</servlet-name>
+            <servlet-class>com.example.servletsandjsp.ContextServlet</servlet-class>
+            <init-param>
+                <param-name>servletAuthToken</param-name>
+                <param-value>Servlet1$45#^8jf7ge4h</param-value>
+            </init-param>
+        </servlet>
+        <servlet-mapping>
+            <servlet-name>ContextServlet</servlet-name>
+            <url-pattern>/ContextServlet</url-pattern>
+        </servlet-mapping>
+
+        <error-page>
+                <error-code>500</error-code>    <!--    If you removed this line, it will target any error    -->
+            <location>/customErrorPage.jsp</location>
+        </error-page>
+
+        <error-page>
+            <exception-type>java.lang.ArithmeticException</exception-type> <!--    Use this to target any exception:  java.lang.Throwable    -->
+            <location>/customExceptionPage.jsp</location>
+        </error-page>
+
+</web-app>
